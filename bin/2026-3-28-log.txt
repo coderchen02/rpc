@@ -1,0 +1,4 @@
+16:17:36 =>[info] ddddd
+16:17:36 =>[info] ddddd
+16:17:36 =>[info] service_name:FiendServiceRpc
+16:17:36 =>[info] method_name:GetFriendsList

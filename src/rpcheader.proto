@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package mprpc;
+
+message RpcHeader
+{
+    bytes service_name = 1;  //服务名  ---可以理解为类对象 如：UserServiceRpc
+    bytes method_name = 2;   //方法名  ---可以理解为类中的成员函数 方法名 如：Login
+    uint32 args_size = 3;    //序列化后的参数长度  ---函数参数部分的长度
+    bytes request_id = 4;    //一次RPC请求的唯一ID，重试时保持不变，用于服务端辅助去重
+}
+/*  消息格式：
+    [ header_size(4字节) ]   +   [ RpcHeader ]   +   [ args参数 ]
+    1. 第一部分：header_size（固定 4 字节）：表示后面 RpcHeader 序列化后的长度
+    2. 第二部分：RpcHeader（protobuf 序列化数据）： 这部分是二进制 protobuf 格式，不是字符串
+    3. 第三部分：args（方法参数）
+
+*/
